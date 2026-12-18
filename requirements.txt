@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+# plus, not on PyPI:
+#   the AutoScript TEM client wheel from EDMORE (EDMORE/vendor/talos-twin/wheels/*.whl)
+#   EDMORE's tem_twin3 package (the TEM twin), https://github.com/ben-mengz/EDMORE
+#   the challenge repository MLM3_Challenges (mlm3.zone_axis test harness)

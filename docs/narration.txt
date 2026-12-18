@@ -1,0 +1,13 @@
+Autonomous nanoparticle search and zone-axis alignment on a T E M digital twin. This is my submission for challenge 3 point 11 of the M L in Microscopy Hackathon, built with the help of Claude.
+
+The task runs on EDMORE's digital twin of a transmission electron microscope. Each run starts with a hidden, random misalignment of the column, the specimen at the wrong height, and the stage tilted. Using only the vendor AutoScript interface, the program must find a nanoparticle, set the eucentric height, tilt the crystal to a low-index zone axis, and save a high-resolution image at Scherzer focus. A damaging dose rate on the camera sets the score to zero, and time costs points.
+
+The solution is a fully autonomous eight-stage pipeline. It aligns the column, finds the eucentric height from the particle's walk under tilt, finds and centres a particle, and aligns the rotation centre. It then records nano-beam diffraction, puts the beam exactly on the particle, searches for the zone axis, and finally focuses from Thon rings and records the high-resolution image.
+
+The key idea: let the diffraction pattern aim the beam. Particle centres from images are only good to about ten nanometres, but the condensed beam and the particle are each only about ten nanometres across. The Bragg signal in the pattern rises about tenfold when the beam is on the crystal. A small raster with halving steps puts the beam on the particle to about one nanometre, with no training data.
+
+Camera safety is built in. Damage depends on dose rate, so shorter exposures don't help. A beam stopper blocks the central beam and is verified on the fluorescent screen before any camera frame. The camera length is chosen so the stopper covers the central disc, and every frame is checked. No run has produced a single risky frame.
+
+Results. On the official seed, with MgO cubes, the run scored 0 point 6 1. The particle was centred, the zero zero one zone axis was reached to 0 point 8 5 milliradians, and the image was in focus. On a development seed it scored 0 point 8 6. The image on the right was recorded autonomously at the zone axis.
+
+What's next. The pipeline works on MgO cubes, but other specimens and seeds still need validation, and the zone-axis search range is limited. Next steps are to index the diffraction patterns against the known lattice and tilt straight to the zone axis, to add a machine-learning particle detector, and to speed up the alignment. Thank you.
